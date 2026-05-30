@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Printari</title>
+  <link rel="stylesheet" href="vendor/fonts/fonts.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ─── Setup Wizard ──────────────────────────────────────────────────────── -->
+<div id="wizard" class="hidden">
+  <div class="wizard-wrap">
+    <div class="wizard-logo">
+      <img src="../assets/logo-vertical-dark.png" alt="Printari" class="wizard-logo-img"/>
+    </div>
+    <h1 id="wizard-title" class="wizard-title" data-i18n="wizard.title"></h1>
+    <p class="wizard-subtitle" data-i18n="wizard.subtitle"></p>
+    <p id="wizard-desc" class="wizard-desc" data-i18n="wizard.description"></p>
+    <button id="btn-select-folder" class="btn-primary" data-i18n="wizard.selectFolder"></button>
+    <p id="wizard-path" class="wizard-path hidden"></p>
+    <button id="btn-start-scan" class="btn-primary hidden" data-i18n="wizard.startScan"></button>
+    <p id="wizard-status" class="wizard-status hidden"></p>
+  </div>
+</div>
+
+<!-- ─── Main Layout ───────────────────────────────────────────────────────── -->
+<div id="main-layout" class="main-layout hidden">
+
+  <!-- Sidebar -->
+  <aside id="sidebar" class="sidebar">
+    <div class="sidebar-titlebar"></div>
+    <div class="sidebar-header">
+      <div class="app-logo">
+        <img src="../assets/logo-icon.png" width="32" height="32" alt="" aria-hidden="true" class="app-logo-img"/>
+        <span class="app-logo-text">Printari</span>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <a href="#" class="nav-item" data-view="home">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        <span data-i18n="nav.home"></span>
+      </a>
+      <a href="#" class="nav-item active" data-view="models">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+        <span data-i18n="nav.models"></span>
+        <span class="nav-badge" id="badge-models">0</span>
+      </a>
+      <a href="#" class="nav-item" data-view="collections">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+        <span data-i18n="nav.collections"></span>
+      </a>
+      <a href="#" class="nav-item" data-view="tags">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+        <span data-i18n="nav.tags"></span>
+      </a>
+      <a href="#" class="nav-item" data-view="printers">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+        <span data-i18n="nav.printers"></span>
+      </a>
+      <a href="#" class="nav-item" data-view="projects">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+        <span data-i18n="nav.projects"></span>
+      </a>
+      <a href="#" class="nav-item" data-view="trash">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+        <span data-i18n="nav.trash"></span>
+      </a>
+    </nav>
+
+    <div class="sidebar-section-header">
+      <span data-i18n="sidebar.collections" class="section-label"></span>
+      <button class="btn-icon-sm" id="btn-add-collection" title="Nueva colección">+</button>
+    </div>
+    <div id="collections-list" class="collections-list"></div>
+
+    <div class="sidebar-section-header">
+      <span data-i18n="sidebar.tags" class="section-label"></span>
+      <button class="btn-icon-sm" title="Nueva etiqueta">+</button>
+    </div>
+    <div id="tags-list" class="tags-list"></div>
+    <button id="btn-show-all-tags" class="btn-text-sm hidden" data-i18n="sidebar.showAllTags"></button>
+
+    <div class="sidebar-footer">
+      <div class="storage-block">
+        <span class="storage-label" data-i18n="sidebar.storage"></span>
+        <div class="storage-bar-track">
+          <div class="storage-bar-fill" id="storage-fill" style="width: 0%"></div>
+        </div>
+        <span class="storage-text" id="storage-text"></span>
+      </div>
+      <div class="theme-toggles">
+        <button class="theme-btn" data-theme-btn="dark" title="Oscuro">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="theme-btn" data-theme-btn="light" title="Claro">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        </button>
+        <button class="theme-btn" data-theme-btn="system" title="Sistema">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+        </button>
+        <button class="settings-btn" id="btn-open-watch-folder" title="Abrir carpeta de modelos">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+        </button>
+        <button class="settings-btn" id="btn-open-settings" title="Ajustes">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <div id="content-area" class="content-area">
+    <div class="topbar" id="topbar">
+      <div class="topbar-left"></div>
+      <div class="search-wrap">
+        <svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="text" id="search-input" class="search-input" placeholder="" autocomplete="off" spellcheck="false">
+        <span class="search-kbd">⌘K</span>
+      </div>
+      <div class="topbar-right">
+        <button id="btn-add-model" class="btn-add-model">
+          <span data-i18n="topbar.addModel"></span>
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="view-btns">
+          <button class="view-btn active" id="btn-view-grid" title="Cuadrícula">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+          </button>
+          <button class="view-btn" id="btn-view-list" title="Lista">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+          </button>
+        </div>
+        <button class="icon-btn" id="btn-topbar-settings" title="Ajustes">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="home-stats" class="home-stats hidden">
+      <div class="home-stat" id="hstat-total">
+        <span class="hstat-value" id="hstat-total-val">—</span>
+        <span class="hstat-label" data-i18n="stats.totalModels">modelos</span>
+      </div>
+      <div class="home-stat-sep"></div>
+      <div class="home-stat">
+        <span class="hstat-value" id="hstat-stl-val">—</span>
+        <span class="hstat-label">STL</span>
+      </div>
+      <div class="home-stat">
+        <span class="hstat-value" id="hstat-3mf-val">—</span>
+        <span class="hstat-label">3MF</span>
+      </div>
+      <div class="home-stat-sep"></div>
+      <div class="home-stat">
+        <span class="hstat-value" id="hstat-printed-val">—</span>
+        <span class="hstat-label" data-i18n="stats.printed">impresos</span>
+      </div>
+      <div class="home-stat">
+        <span class="hstat-value" id="hstat-pending-val">—</span>
+        <span class="hstat-label" data-i18n="stats.pending">pendientes</span>
+      </div>
+      <div class="home-stat-sep"></div>
+      <div class="home-stat">
+        <span class="hstat-value" id="hstat-size-val">—</span>
+        <span class="hstat-label" data-i18n="stats.totalSize">en disco</span>
+      </div>
+    </div>
+
+    <div class="filter-bar">
+      <div class="filter-pills">
+        <div class="filter-dropdown" id="filter-type">
+          <span class="filter-pill-label" data-i18n="filters.allModels"></span>
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          <div class="dropdown-menu" id="dropdown-type">
+            <div class="dropdown-item" data-filter-type="">— Todos —</div>
+            <div class="dropdown-item" data-filter-type="stl">STL</div>
+            <div class="dropdown-item" data-filter-type="3mf">3MF</div>
+          </div>
+        </div>
+        <div class="filter-dropdown" id="filter-tags-dd">
+          <span class="filter-pill-label" data-i18n="filters.allTags"></span>
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          <div class="dropdown-menu" id="dropdown-tags"></div>
+        </div>
+        <div class="filter-dropdown" id="filter-collections-dd">
+          <span class="filter-pill-label" data-i18n="filters.allCollections"></span>
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          <div class="dropdown-menu" id="dropdown-collections"></div>
+        </div>
+        <div class="filter-dropdown" id="filter-sort">
+          <span class="filter-pill-label" data-i18n="filters.dateAdded"></span>
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          <div class="dropdown-menu" id="dropdown-sort">
+            <div class="dropdown-item" data-sort="date_added" data-i18n="filters.sortDate"></div>
+            <div class="dropdown-item" data-sort="name" data-i18n="filters.sortName"></div>
+            <div class="dropdown-item" data-sort="size" data-i18n="filters.sortSize"></div>
+            <div class="dropdown-item" data-sort="rating" data-i18n="filters.sortRating"></div>
+          </div>
+        </div>
+        <div class="filter-dropdown" id="filter-rating">
+          <span class="filter-pill-label" data-i18n="filters.filterRating"></span>
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          <div class="dropdown-menu" id="dropdown-rating">
+            <div class="dropdown-item" data-filter-rating="0" data-i18n="filters.allRatings"></div>
+            <div class="dropdown-item" data-filter-rating="5">★★★★★</div>
+            <div class="dropdown-item" data-filter-rating="4">★★★★☆+</div>
+            <div class="dropdown-item" data-filter-rating="3">★★★☆☆+</div>
+            <div class="dropdown-item" data-filter-rating="2">★★☆☆☆+</div>
+          </div>
+        </div>
+      </div>
+      <div id="active-filters" class="active-filters"></div>
+    </div>
+
+    <div id="scan-progress-bar" class="scan-progress hidden">
+      <div class="scan-progress-inner" id="scan-progress-inner"></div>
+      <span id="scan-progress-text" class="scan-progress-text"></span>
+    </div>
+
+    <div id="models-grid" class="models-grid"></div>
+
+    <div class="grid-footer">
+      <span id="model-count" class="model-count"></span>
+      <span id="statusbar-path" class="statusbar-path"></span>
+    </div>
+
+    <!-- ── HOME DASHBOARD ─────────────────────────────────────────────────── -->
+    <section id="page-inicio" class="page hidden">
+
+      <!-- KPI STRIP -->
+      <div class="kpi-strip">
+        <div class="kpi-card">
+          <svg class="kpi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+          <div><div class="kpi-value" id="kpi-total">0</div><div class="kpi-label" data-i18n="kpi.modelos">Modelos</div></div>
+        </div>
+        <div class="kpi-card">
+          <svg class="kpi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          <div><div class="kpi-value" id="kpi-stl">0</div><div class="kpi-label">STL</div></div>
+        </div>
+        <div class="kpi-card">
+          <svg class="kpi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          <div><div class="kpi-value" id="kpi-3mf">0</div><div class="kpi-label">3MF</div></div>
+        </div>
+        <div class="kpi-card">
+          <svg class="kpi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="20 6 9 17 4 12"/></svg>
+          <div><div class="kpi-value" id="kpi-impresos">0</div><div class="kpi-label" data-i18n="kpi.impresos">Impresos</div></div>
+        </div>
+        <div class="kpi-card">
+          <svg class="kpi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          <div><div class="kpi-value" id="kpi-pendientes">0</div><div class="kpi-label" data-i18n="kpi.pendientes">Pendientes</div></div>
+        </div>
+        <div class="kpi-card">
+          <svg class="kpi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+          <div><div class="kpi-value" id="kpi-disco">0 MB</div><div class="kpi-label" data-i18n="kpi.disco">En disco</div></div>
+        </div>
+      </div>
+
+      <!-- ROW 1: Actividad · Resumen del mes · Distribución -->
+      <div class="widget-grid widget-grid-3">
+
+        <div class="widget-card" id="widget-actividad">
+          <div class="widget-header">
+            <div class="widget-title-row">
+              <svg class="widget-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+              <span class="widget-title" data-i18n="home.actividad.title">Actividad reciente</span>
+            </div>
+            <select class="widget-period-select" id="actividad-period">
+              <option value="7" data-i18n="home.period.7d">Últimos 7 días</option>
+              <option value="30" data-i18n="home.period.30d">Últimos 30 días</option>
+            </select>
+          </div>
+          <div class="bar-chart-container"><canvas id="chart-actividad" height="120"></canvas></div>
+          <div class="widget-footer-stat">
+            <span id="actividad-total-label" class="text-muted text-sm"></span>
+            <span id="actividad-trend" class="trend-badge"></span>
+          </div>
+        </div>
+
+        <div class="widget-card" id="widget-resumen">
+          <div class="widget-header">
+            <div class="widget-title-row">
+              <svg class="widget-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+              <span class="widget-title" data-i18n="home.resumen.title">Resumen del mes</span>
+            </div>
+          </div>
+          <div class="resumen-grid">
+            <div class="resumen-stat-card">
+              <div class="resumen-stat-icon resumen-icon-modelos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="16" height="16"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg></div>
+              <div><div class="resumen-stat-label" data-i18n="home.resumen.added">Modelos añadidos</div><div class="resumen-stat-value" id="resumen-added">—</div><div class="resumen-stat-trend" id="resumen-added-trend"></div></div>
+            </div>
+            <div class="resumen-stat-card">
+              <div class="resumen-stat-icon resumen-icon-hours"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="16" height="16"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+              <div><div class="resumen-stat-label" data-i18n="home.resumen.hours">Horas de impresión</div><div class="resumen-stat-value" id="resumen-hours">—</div><div class="resumen-stat-trend" id="resumen-hours-trend"></div></div>
+            </div>
+            <div class="resumen-stat-card">
+              <div class="resumen-stat-icon resumen-icon-filament"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="16" height="16"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+              <div><div class="resumen-stat-label" data-i18n="home.resumen.filament">Filamento usado</div><div class="resumen-stat-value" id="resumen-filament">—</div><div class="resumen-stat-trend" id="resumen-filament-trend"></div></div>
+            </div>
+            <div class="resumen-stat-card">
+              <div class="resumen-stat-icon resumen-icon-prints"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="16" height="16"><polyline points="20 6 9 17 4 12"/></svg></div>
+              <div><div class="resumen-stat-label" data-i18n="home.resumen.completed">Impresiones completadas</div><div class="resumen-stat-value" id="resumen-completed">—</div><div class="resumen-stat-trend" id="resumen-completed-trend"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="widget-card" id="widget-distribucion">
+          <div class="widget-header">
+            <div class="widget-title-row">
+              <svg class="widget-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/><path d="M22 12A10 10 0 0 0 12 2v10z"/></svg>
+              <span class="widget-title" data-i18n="home.distribucion.title">Distribución</span>
+            </div>
+          </div>
+          <div class="donut-container">
+            <canvas id="chart-distribucion" width="160" height="160"></canvas>
+            <div class="donut-center">
+              <div class="donut-total" id="donut-total">0</div>
+              <div class="donut-label-center" data-i18n="home.distribucion.total">Total</div>
+            </div>
+          </div>
+          <div class="donut-legend" id="donut-legend">
+            <div class="legend-item"><span class="legend-dot" style="background:var(--chart-1)"></span><span class="legend-label">STL</span><span class="legend-value" id="legend-stl">—</span></div>
+            <div class="legend-item"><span class="legend-dot" style="background:var(--chart-2)"></span><span class="legend-label">3MF</span><span class="legend-value" id="legend-3mf">—</span></div>
+            <div class="legend-item"><span class="legend-dot" style="background:var(--chart-3)"></span><span class="legend-label" data-i18n="home.distribucion.printed">Impresos</span><span class="legend-value" id="legend-impresos">—</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- COLA DE IMPRESIÓN (full width) -->
+      <div class="widget-card widget-full" id="widget-queue">
+        <div class="widget-header">
+          <div class="widget-title-row">
+            <svg class="widget-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+            <span class="widget-title" data-i18n="home.queue.title">Cola de impresión</span>
+            <span class="queue-count-badge" id="queue-count-badge">0</span>
+          </div>
+          <div class="queue-header-actions">
+            <div class="queue-total-time" id="queue-total-time"></div>
+            <button class="btn-ghost btn-sm" id="btn-open-next-bambu" data-i18n="home.queue.openNext" disabled>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="14" height="14"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+              Abrir siguiente en Bambu Studio
+            </button>
+          </div>
+        </div>
+        <div class="queue-empty" id="queue-empty">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" width="40" height="40" style="opacity:.2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+          <p data-i18n="home.queue.emptyHint">Añade modelos a la cola desde la pestaña Modelos.</p>
+          <button class="btn-accent btn-sm" id="btn-goto-models-queue" data-i18n="home.queue.browseModels">Explorar modelos</button>
+        </div>
+        <ol class="queue-list" id="queue-list" aria-label="Cola de impresión"></ol>
+      </div>
+
+      <!-- ROW 2: Pendientes · Sin clasificar -->
+      <div class="widget-grid widget-grid-2-1">
+        <div class="widget-card" id="widget-pendientes">
+          <div class="widget-header">
+            <div class="widget-title-row">
+              <svg class="widget-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              <span class="widget-title" data-i18n="home.pendientes.title">Pendientes de imprimir</span>
+            </div>
+            <a class="widget-link" id="pendientes-ver-todos" data-i18n="home.seeAll">Ver todos <span id="pendientes-count">(0)</span> ›</a>
+          </div>
+          <div class="pending-list" id="pending-list"></div>
+        </div>
+
+        <div class="widget-card" id="widget-sin-clasificar">
+          <div class="widget-header">
+            <div class="widget-title-row">
+              <svg class="widget-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+              <span class="widget-title" data-i18n="home.sinClasificar.title">Modelos sin clasificar</span>
+            </div>
+          </div>
+          <div class="unclassified-body">
+            <div class="unclassified-big" id="unclassified-count">0</div>
+            <div class="unclassified-label" data-i18n="home.sinClasificar.models">modelos</div>
+            <div class="unclassified-pct" id="unclassified-pct">0% del total</div>
+            <div class="unclassified-icon-wrap">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" width="64" height="64" style="opacity:0.15"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+            </div>
+            <p class="unclassified-hint" data-i18n="home.sinClasificar.hint">Organiza tus modelos con colecciones y etiquetas.</p>
+            <button class="btn-accent btn-sm" id="btn-explorar-sin-clasificar" data-i18n="home.sinClasificar.cta">Explorar modelos</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ROW 3: Añadidos recientemente (carousel full width) -->
+      <div class="widget-card widget-full" id="widget-recientes">
+        <div class="widget-header">
+          <div class="widget-title-row">
+            <svg class="widget-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            <span class="widget-title" data-i18n="home.recientes.title">Añadidos recientemente</span>
+          </div>
+          <a class="widget-link" id="recientes-ver-todos" data-i18n="home.seeAll">Ver todos ›</a>
+        </div>
+        <div class="carousel-wrap">
+          <button class="carousel-btn carousel-btn-prev" id="recientes-prev" aria-label="Anterior">‹</button>
+          <div class="carousel-track" id="recientes-track"></div>
+          <button class="carousel-btn carousel-btn-next" id="recientes-next" aria-label="Siguiente">›</button>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ── PRINTERS SECTION ──────────────────────────────────────────────────── -->
+    <section id="page-printers" class="page hidden">
+      <div class="printers-header">
+        <h1>Impresoras</h1>
+        <p>Gestiona tus impresoras 3D y sus configuraciones.</p>
+      </div>
+      <div class="printers-tabs-row">
+        <div class="printers-tabs">
+          <span class="printers-section-label">Mis impresoras <span class="tab-count" id="printers-tab-count">0</span></span>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center">
+          <button class="btn-filter-printers">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
+            Filtros
+          </button>
+          <button class="btn-add-printer" id="btn-add-printer">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            Añadir impresora
+          </button>
+        </div>
+      </div>
+      <div class="printers-grid" id="printers-grid"></div>
+    </section>
+
+    <!-- ── PROJECTS SECTION ──────────────────────────────────────────────────── -->
+    <section id="page-projects" class="page hidden">
+      <div class="pj-topbar" id="projects-topbar"></div>
+      <div id="projects-grid"></div>
+    </section>
+
+  </div>
+
+  <!-- Printer Detail Panel -->
+  <aside id="printer-detail-panel" class="hidden"></aside>
+
+  <!-- Project Detail Panel -->
+  <aside id="project-detail-panel" class="hidden"></aside>
+
+  <!-- Detail Panel (models) -->
+  <aside id="detail-panel" class="detail-panel">
+    <div id="detail-empty" class="detail-empty">
+      <svg width="48" height="48" viewBox="0 0 56 56" fill="none" opacity="0.25">
+        <rect width="56" height="56" rx="14" fill="currentColor"/>
+        <path d="M14 42 L28 14 L42 42" stroke="white" stroke-width="2.5" fill="none" stroke-linejoin="round"/>
+        <path d="M20 35 L36 35" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+      </svg>
+      <p id="detail-empty-text" data-i18n="detail.empty"></p>
+    </div>
+    <div id="detail-content" class="detail-content hidden"></div>
+  </aside>
+</div>
+
+<!-- ─── Settings Modal ────────────────────────────────────────────────────── -->
+<div id="settings-modal" class="modal-overlay hidden">
+  <div class="modal-panel">
+    <div class="modal-header">
+      <h2 data-i18n="settings.title"></h2>
+      <button class="btn-icon" id="btn-close-settings">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <div class="settings-row">
+        <label data-i18n="settings.watchFolder"></label>
+        <div class="settings-value">
+          <span id="settings-folder-path" class="settings-path"></span>
+          <button id="btn-change-folder" class="btn-secondary" data-i18n="settings.changeFolder"></button>
+        </div>
+      </div>
+      <div class="settings-row">
+        <label data-i18n="settings.language"></label>
+        <div class="lang-selector">
+          <button class="lang-btn" data-lang="es">🇪🇸 Español</button>
+          <button class="lang-btn" data-lang="en">🇬🇧 English</button>
+        </div>
+      </div>
+      <div class="settings-row">
+        <label data-i18n="settings.theme"></label>
+        <div class="theme-selector">
+          <button class="theme-sel-btn" data-theme-sel="light" data-i18n="settings.themeLight"></button>
+          <button class="theme-sel-btn" data-theme-sel="dark" data-i18n="settings.themeDark"></button>
+          <button class="theme-sel-btn" data-theme-sel="system" data-i18n="settings.themeSystem"></button>
+        </div>
+      </div>
+      <div class="settings-row">
+        <label data-i18n="settings.clearCache"></label>
+        <div class="settings-value">
+          <span id="cache-size-text" class="settings-path"></span>
+          <button id="btn-clear-cache" class="btn-secondary" data-i18n="settings.clearCache"></button>
+        </div>
+      </div>
+      <div class="settings-row">
+        <label data-i18n="settings.rebuildCatalog"></label>
+        <div class="settings-value">
+          <span class="settings-path" data-i18n="settings.rebuildCatalogDesc"></span>
+          <button id="btn-rebuild-catalog" class="btn-secondary" data-i18n="settings.rebuildCatalog"></button>
+        </div>
+      </div>
+      <div class="settings-row">
+        <label data-i18n="settings.backupExport"></label>
+        <div class="settings-value">
+          <span class="settings-path" data-i18n="settings.backupExportDesc"></span>
+          <button id="btn-backup-export" class="btn-secondary" data-i18n="settings.backupExport"></button>
+        </div>
+      </div>
+      <div class="settings-row">
+        <label data-i18n="settings.backupImport"></label>
+        <div class="settings-value">
+          <span class="settings-path" data-i18n="settings.backupImportDesc"></span>
+          <button id="btn-backup-import" class="btn-secondary" data-i18n="settings.backupImport"></button>
+        </div>
+      </div>
+      <div class="settings-row">
+        <label data-i18n="settings.backupAuto"></label>
+        <div class="settings-value">
+          <span id="backup-auto-info" class="settings-path"></span>
+        </div>
+      </div>
+      <div class="settings-row">
+        <label>Autoetiquetado</label>
+        <div class="settings-value">
+          <span class="settings-path">Analiza nombres de archivo y carpetas para asignar tags automáticamente a modelos sin clasificar. No toca los que ya tienen tags.</span>
+          <button id="btn-autotag-all" class="btn-secondary">Etiquetar biblioteca</button>
+        </div>
+      </div>
+      <div class="settings-row">
+        <label data-i18n="duplicates.settingsBtn"></label>
+        <div class="settings-value">
+          <span class="settings-path" data-i18n="duplicates.settingsDesc"></span>
+          <button id="btn-find-duplicates" class="btn-secondary" data-i18n="duplicates.settingsBtn"></button>
+          <span id="duplicates-scan-status" class="settings-path" style="display:none"></span>
+        </div>
+      </div>
+      <div class="settings-row settings-version">
+        <label data-i18n="settings.version"></label>
+        <span id="app-version" class="settings-path"></span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ─── Selection action bar ──────────────────────────────────────────────── -->
+<div id="selection-bar" class="selection-bar hidden" role="toolbar">
+  <div class="sel-left">
+    <span class="sel-count"><strong id="sel-count">0</strong> <span data-i18n="bulk.selected"></span></span>
+    <button class="btn-secondary sel-all" id="btn-sel-all" data-i18n="bulk.selectAll"></button>
+  </div>
+  <div class="sel-actions">
+    <button class="btn-secondary" id="btn-bulk-tag">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.59 13.41 13.42 20.58a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+      <span data-i18n="bulk.tag"></span>
+    </button>
+    <button class="btn-secondary" id="btn-bulk-collection">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+      <span data-i18n="bulk.collection"></span>
+    </button>
+    <select class="bulk-status-select" id="bulk-status-select">
+      <option value="" disabled selected data-i18n="bulk.statusPlaceholder"></option>
+      <option value="new" data-i18n="status.new"></option>
+      <option value="pending" data-i18n="status.pending"></option>
+      <option value="queued" data-i18n="status.queued"></option>
+      <option value="printed" data-i18n="status.printed"></option>
+      <option value="failed" data-i18n="status.failed"></option>
+      <option value="repeat" data-i18n="status.repeat"></option>
+      <option value="discarded" data-i18n="status.discarded"></option>
+      <option value="archived" data-i18n="status.archived"></option>
+    </select>
+    <button class="btn-secondary" id="btn-bulk-queue">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+      <span data-i18n="bulk.queue"></span>
+    </button>
+    <button class="btn-danger" id="btn-bulk-delete">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>
+      <span data-i18n="bulk.delete"></span>
+    </button>
+    <button class="btn-secondary sel-cancel" id="btn-sel-cancel" data-i18n="bulk.cancel"></button>
+  </div>
+</div>
+
+<!-- ─── Bulk picker modal (tags / collections) ────────────────────────────── -->
+<div id="bulk-picker-modal" class="modal-overlay hidden">
+  <div class="modal-panel modal-sm">
+    <div class="modal-header">
+      <h2 id="bulk-picker-title"></h2>
+      <button class="btn-icon" id="btn-bulk-picker-close" aria-label="Cerrar">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <p id="bulk-picker-desc" class="bulk-picker-desc"></p>
+      <input type="text" id="bulk-picker-search" class="bulk-picker-search" placeholder="">
+      <div id="bulk-picker-list" class="bulk-picker-list"></div>
+      <div id="bulk-picker-new" class="bulk-picker-new hidden">
+        <input type="text" id="bulk-picker-newinput" placeholder="">
+        <button class="btn-secondary" id="btn-bulk-picker-newadd" data-i18n="bulk.create"></button>
+      </div>
+      <div class="modal-actions">
+        <button class="btn-primary" id="btn-bulk-picker-apply" data-i18n="bulk.apply"></button>
+        <button class="btn-secondary" id="btn-bulk-picker-cancel" data-i18n="bulk.cancel"></button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ─── Confirm Modal ─────────────────────────────────────────────────────── -->
+<div id="confirm-modal" class="modal-overlay hidden">
+  <div class="modal-panel modal-sm">
+    <div class="modal-header">
+      <h2 id="confirm-title" data-i18n="actions.confirm"></h2>
+    </div>
+    <div class="modal-body">
+      <p id="confirm-desc" data-i18n="actions.confirmDesc"></p>
+      <div class="modal-actions">
+        <button id="btn-confirm-yes" class="btn-danger" data-i18n="actions.yes"></button>
+        <button id="btn-confirm-no" class="btn-secondary" data-i18n="actions.no"></button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Añadir a colección -->
+<div id="add-to-collection-modal" class="modal-overlay hidden">
+  <div class="modal-panel modal-sm">
+    <div class="modal-header">
+      <h2>Añadir a colección</h2>
+      <button class="btn-icon" id="atc-close" aria-label="Cerrar">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <div class="ncm-row">
+        <label for="atc-select">Colección existente</label>
+        <select id="atc-select"></select>
+      </div>
+      <button class="btn-text-link" id="atc-create">+ Crear colección nueva</button>
+      <div class="modal-actions">
+        <button class="btn-secondary" id="atc-cancel">Cancelar</button>
+        <button class="btn-primary" id="atc-add">Añadir</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Nueva colección -->
+<div id="new-collection-modal" class="modal-overlay hidden">
+  <div class="modal-panel modal-sm">
+    <div class="modal-header">
+      <h2>Nueva colección</h2>
+      <button class="btn-icon" id="ncm-close" aria-label="Cerrar">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <div class="ncm-row">
+        <label for="ncm-name">Nombre</label>
+        <input type="text" id="ncm-name" maxlength="60" placeholder="Mi colección" autocomplete="off">
+      </div>
+      <div class="ncm-row">
+        <label>Color</label>
+        <div class="ncm-colors" id="ncm-colors"></div>
+      </div>
+      <div class="modal-actions">
+        <button class="btn-secondary" id="ncm-cancel">Cancelar</button>
+        <button class="btn-primary" id="ncm-create">Crear</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="model-preview-modal" class="modal-overlay hidden">
+  <div class="model-preview-card">
+    <button class="preview-close" id="btn-preview-close" aria-label="Cerrar">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+    <div class="preview-thumb-wrap">
+      <img id="preview-thumb" src="" alt="" onerror="this.style.display='none'">
+      <div id="preview-thumb-placeholder" class="preview-thumb-placeholder hidden"></div>
+    </div>
+    <div class="preview-body">
+      <div class="preview-name" id="preview-name"></div>
+      <div class="preview-meta-grid" id="preview-meta"></div>
+      <div class="preview-actions">
+        <button class="btn-print-again" id="btn-preview-print">
+          <span data-i18n="detail.printAgain"></span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <button class="btn-add-queue" id="btn-preview-queue">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+          <span id="preview-queue-label"></span>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Registrar impresión -->
+<!-- ─── Duplicates modal ──────────────────────────────────────────────────── -->
+<div id="duplicates-modal" class="modal-overlay hidden">
+  <div class="modal-card dup-modal-card">
+    <div class="modal-header">
+      <h3 data-i18n="duplicates.modalTitle"></h3>
+      <button class="modal-close" id="dup-modal-close">✕</button>
+    </div>
+    <p class="dup-warn-disk" data-i18n="duplicates.warnDisk"></p>
+    <p class="dup-keep-hint" data-i18n="duplicates.keepHint"></p>
+    <div id="dup-groups-list" class="dup-groups-list"></div>
+    <div class="modal-footer">
+      <button id="dup-delete-btn" class="btn-danger" data-i18n="duplicates.deleteSelected"></button>
+      <button id="dup-close-btn" class="btn-secondary" data-i18n="duplicates.close"></button>
+    </div>
+  </div>
+</div>
+
+<div id="print-history-modal" class="modal-overlay hidden">
+  <div class="modal-card phm-card">
+    <div class="modal-header">
+      <h3 data-i18n="detail.registerPrint">Registrar impresión</h3>
+      <button class="modal-close" id="phm-cancel">✕</button>
+    </div>
+    <form id="phm-form" class="phm-form" onsubmit="return false">
+      <div class="phm-row">
+        <label data-i18n="detail.printResult">Resultado</label>
+        <select id="phm-result">
+          <option value="success" data-i18n="detail.resultSuccess">Éxito</option>
+          <option value="failed" data-i18n="detail.resultFailed">Fallo</option>
+          <option value="cancelled" data-i18n="detail.resultCancelled">Cancelado</option>
+        </select>
+      </div>
+      <div class="phm-row" id="phm-fail-wrap" hidden>
+        <label data-i18n="detail.failureType">Tipo de fallo</label>
+        <select id="phm-fail-type">
+          <option value="adhesion" data-i18n="detail.failAdhesion">Adhesión</option>
+          <option value="warping" data-i18n="detail.failWarping">Warping</option>
+          <option value="stringing" data-i18n="detail.failStringing">Stringing</option>
+          <option value="layer_shift" data-i18n="detail.failLayerShift">Desplazamiento de capa</option>
+          <option value="clog" data-i18n="detail.failClog">Atasco</option>
+          <option value="power" data-i18n="detail.failPower">Corte de luz</option>
+          <option value="other" data-i18n="detail.failOther">Otro</option>
+        </select>
+      </div>
+      <div class="phm-row" id="phm-fail-notes-wrap" hidden>
+        <label data-i18n="detail.failureNotes">Notas del fallo</label>
+        <textarea id="phm-fail-notes" rows="2" maxlength="500"></textarea>
+      </div>
+      <div class="phm-row">
+        <label data-i18n="detail.printer">Impresora</label>
+        <input type="text" id="phm-printer" maxlength="80">
+      </div>
+      <div class="phm-row">
+        <label data-i18n="detail.filament">Filamento</label>
+        <input type="text" id="phm-filament" maxlength="80">
+      </div>
+      <div class="phm-row phm-row-2">
+        <div>
+          <label data-i18n="detail.duration">Duración (min)</label>
+          <input type="number" id="phm-duration" min="1" max="99999" step="1">
+        </div>
+        <div>
+          <label data-i18n="detail.weight">Peso (g)</label>
+          <input type="number" id="phm-weight" min="0.1" max="9999" step="0.1">
+        </div>
+      </div>
+      <div class="phm-row">
+        <label data-i18n="detail.printedAt">Fecha</label>
+        <input type="date" id="phm-date">
+      </div>
+    </form>
+    <div class="modal-footer">
+      <button class="btn-secondary" id="phm-cancel-footer" data-i18n="actions.cancel">Cancelar</button>
+      <button class="btn-primary" id="phm-save" data-i18n="detail.saveHistory">Guardar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Quick Look (Barra espaciadora) -->
+<div id="quicklook-modal" class="ql-overlay hidden" role="dialog" aria-modal="true">
+  <div class="ql-card">
+    <div class="ql-viewer-wrap">
+      <div id="ql-viewer" class="ql-viewer"></div>
+      <div class="ql-nav">
+        <button class="ql-nav-btn" id="ql-prev" aria-label="Anterior">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+        <span class="ql-counter" id="ql-counter"></span>
+        <button class="ql-nav-btn" id="ql-next" aria-label="Siguiente">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="ql-info">
+      <div class="ql-info-header">
+        <div class="ql-badges">
+          <span class="format-badge" id="ql-format"></span>
+          <span class="status-badge" id="ql-status"></span>
+        </div>
+        <button class="modal-close" id="ql-close" aria-label="Cerrar">✕</button>
+      </div>
+      <h2 class="ql-name" id="ql-name"></h2>
+      <div class="ql-rating" id="ql-rating"></div>
+      <dl class="ql-meta" id="ql-meta"></dl>
+      <div class="ql-actions" id="ql-actions"></div>
+      <p class="ql-hint" data-i18n="quicklook.hint">Espacio para cerrar · ← → para navegar</p>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Añadir impresora desde catálogo -->
+<div id="add-printer-modal" class="modal-overlay hidden">
+  <div class="modal-overlay-bg" style="position:absolute;inset:0"></div>
+  <div class="modal-card" style="position:relative;z-index:1;width:540px;max-width:94vw;background:var(--bg-sidebar);border-radius:var(--radius-lg);box-shadow:var(--shadow-lg);overflow:hidden">
+    <div class="modal-header">
+      <h3>Buscar en catálogo</h3>
+      <button class="modal-close" id="add-printer-cancel">✕</button>
+    </div>
+    <div class="catalog-search-wrap">
+      <input type="text" id="catalog-search" placeholder="Buscar marca o modelo…" autocomplete="off">
+    </div>
+    <div class="catalog-list" id="catalog-list"></div>
+  </div>
+</div>
+
+<script src="vendor/chart.umd.min.js" defer></script>
+<script type="module" src="viewer3d.js"></script>
+<link rel="stylesheet" href="printers.css">
+<script src="printers.js"></script>
+
+<!-- Projects modals -->
+<div id="project-form-modal" class="modal-overlay hidden"></div>
+<div id="project-add-models-modal" class="modal-overlay hidden"></div>
+<div id="project-add-to-modal" class="modal-overlay hidden"></div>
+
+<link rel="stylesheet" href="projects.css">
+<script src="projects.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

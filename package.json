@@ -1,0 +1,45 @@
+{
+  "name": "printari",
+  "version": "1.0.0",
+  "description": "Mission control dashboard for cataloging local 3D printing files",
+  "author": "Cuatro y Diez by Juanah Suárez",
+  "homepage": "https://printari.cuatroydiez.es/",
+  "main": "main/index.js",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron . --dev",
+    "build:mac": "electron-builder --mac",
+    "build:win": "electron-builder --win",
+    "build:all": "electron-builder --mac --win"
+  },
+  "dependencies": {
+    "better-sqlite3": "^9.0.0",
+    "chokidar": "^3.6.0",
+    "adm-zip": "^0.5.10"
+  },
+  "devDependencies": {
+    "electron": "^29.0.0",
+    "electron-builder": "^24.0.0",
+    "@electron/rebuild": "^3.6.0"
+  },
+  "build": {
+    "appId": "es.printari.app",
+    "productName": "Printari",
+    "artifactName": "Printari-${os}.${ext}",
+    "directories": { "output": "dist" },
+    "mac": {
+      "target": [{ "target": "dmg", "arch": ["universal"] }],
+      "category": "public.app-category.utilities",
+      "icon": "assets/icon.icns"
+    },
+    "win": {
+      "target": [{ "target": "nsis", "arch": ["x64"] }],
+      "icon": "assets/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    },
+    "files": ["main/**/*", "renderer/**/*", "locales/**/*", "assets/**/*", "package.json"]
+  }
+}

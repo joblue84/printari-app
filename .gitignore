@@ -1,0 +1,32 @@
+# Dependencias
+node_modules/
+
+# Compilados y empaquetados
+dist/
+build/
+out/
+
+# Base de datos y caché local (datos del usuario, no del código)
+*.db
+*.db-shm
+*.db-wal
+thumbs/
+
+# Logs
+*.log
+nohup.out
+/tmp/
+
+# macOS
+.DS_Store
+.AppleDouble
+
+# Claude Code (configuración local con rutas absolutas)
+.claude/
+
+# Electron builder
+.webpack/
+
+# Variables de entorno
+.env
+.env.local

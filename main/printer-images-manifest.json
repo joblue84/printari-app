@@ -1,0 +1,23 @@
+{
+  "_comment": "Mapa brand::model -> URL imagen oficial. Editable en caliente sin reiniciar la app. Se usa al importar desde catálogo — descarga automática. Si la URL falla (404, timeout) cae a placeholder; reintenta en la próxima importación.",
+  "images": {
+    "Bambu Lab::A1":           "https://cdn.shopify.com/s/files/1/0584/7236/6216/files/20241218-105022_b77abdc6-fe2a-4d4d-a1d7-c3d49a9edd97.jpg?v=1734583869",
+    "Bambu Lab::A1 Combo":     "https://cdn.shopify.com/s/files/1/0584/7236/6216/files/Group_48097_1.png?v=1734583869",
+    "Bambu Lab::A1 Mini":      "https://cdn.shopify.com/s/files/1/0584/7236/6216/files/A1MINI.jpg?v=1733897399",
+    "Bambu Lab::A1 Mini Combo":"https://cdn.shopify.com/s/files/1/0584/7236/6216/files/Vector.png?v=1733897399",
+    "Bambu Lab::P1P":          "https://cdn.shopify.com/s/files/1/0584/7236/6216/files/20230712-092822.jpg?v=1700220672",
+    "Bambu Lab::P1S":          "https://cdn.shopify.com/s/files/1/0584/7236/6216/files/Group_48167_1.png?v=1733448015",
+    "Bambu Lab::X1C":          "https://cdn.shopify.com/s/files/1/0584/7236/6216/files/X1C.jpg?v=1731321073",
+    "Bambu Lab::X1E":          "https://cdn.shopify.com/s/files/1/0584/7236/6216/files/X1E.jpg?v=1730715369",
+    "Prusa Research::MK4S":    "https://www.prusa3d.com/content/images/product/7ee2b138-29c0-4ab4-94d1-7bac57740356.jpg",
+    "Prusa Research::XL":      "https://www.prusa3d.com/content/images/product/dadb9e99-ec09-41e8-a936-75f1b012ec88.jpg",
+    "Prusa Research::MINI+":   "https://backend.prusa3d.com/wp-content/uploads/mini37.jpg",
+    "Creality::Ender 3 V3 KE": "https://cdn.shopify.com/s/files/1/0893/0603/8637/files/Ender-3_V3_KE.png?v=1762200517",
+    "Creality::K1":            "https://cdn.shopify.com/s/files/1/0893/0603/8637/files/K1_1600X1600px_63d8ca4a-7cc8-4882-be89-40ba72af5687.png?v=1739523139",
+    "Creality::K1 Max":        "https://cdn.shopify.com/s/files/1/0893/0603/8637/files/k1MAX-01-01.png?v=1773728799",
+    "Elegoo::Neptune 4 Pro":   "https://us.elegoo.com/cdn/shop/files/Neptune-4-Pro-1_1.jpg?v=1774853947",
+    "Voron::2.4":              "http://vorondesign.com/images/voron2.4.jpg",
+    "Voron::Trident":          "https://raw.githubusercontent.com/VoronDesign/Voron-Trident/main/Drawings_DXFs/images/voron_trident_SB.png",
+    "AnkerMake::M5C":          "https://cdn.shopify.com/s/files/1/0606/0323/6501/files/ankermake-m5c-3d-printer_f4109147-b344-432f-b6c6-063466130e73.jpg?v=1705374140"
+  }
+}
