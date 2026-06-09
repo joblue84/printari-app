@@ -18,7 +18,13 @@ Aplicación de escritorio para organizar tu biblioteca de STL y 3MF. Todo se que
 - Visor 3D integrado.
 - Colecciones, etiquetas, proyectos, cola de impresión, historial.
 - Tema claro/oscuro, español e inglés.
-- macOS y Windows.
+- macOS y Windows (próximamente).
+
+<img width="700" height="auto" alt="printari interfase" src="https://github.com/user-attachments/assets/d4fd95a6-1c72-4e7d-b622-cc92b474ee61" />
+<img width="700" height="auto" alt="printari interfase" src="https://github.com/joblue84/printari-app/blob/main/assets/Printari-captura02.png" />
+<img width="700" height="auto" alt="printari interfase" src="https://github.com/joblue84/printari-app/blob/main/assets/Printari-captura03.png" />
+<img width="700" height="auto" alt="printari interfase" src="https://github.com/joblue84/printari-app/blob/main/assets/Printari-captura04.png" />
+<img width="700" height="auto" alt="printari interfase" src="https://github.com/joblue84/printari-app/blob/main/assets/Printari-captura05.png" />
 
 ## Descargar
 
@@ -37,7 +43,7 @@ Printari no está firmada con un certificado de pago, así que el sistema avisar
 3. Ve a **Ajustes del Sistema → Privacidad y Seguridad**.
 4. Busca el aviso sobre Printari y pulsa **Abrir de todas formas**.
 
-### Windows
+### Windows (próximamente)
 
 1. Ejecuta el instalador `.exe`.
 2. Si SmartScreen avisa, pulsa **Más información** → **Ejecutar de todas formas**.
@@ -46,6 +52,25 @@ Printari no está firmada con un certificado de pago, así que el sistema avisar
 ## Tecnología
 
 Electron 29 · better-sqlite3 · chokidar · adm-zip · Three.js · Chart.js. Vanilla JS en el renderer, sin frameworks. Fuentes y dependencias 100 % locales.
+
+## 👥 Créditos y Autoría
+
+Este proyecto ha sido concebido y materializado con un enfoque integral de diseño y tecnología:
+
+*   **Juanah Suárez**: Diseño de producto, maquetación (UI/UX) y desarrollo principal mediante Vibe Coding
+*   **Isa Aguilar**: Consultoría estratégica para la conceptualización de la idea y responsable del proceso de QA (Testing) y validación de la aplicación.
+
+## ⚖️ Aviso Legal y Propiedad Intelectual
+
+**Todos los derechos reservados © 2026 cuatroydiez.es (Juanah Suárez)**
+
+Queda prohibida la reproducción, copia, distribución, transformación o cualquier forma de explotación de este software, su código fuente, diseño de interfaz y lógica de negocio sin la autorización previa y por escrito del autor.
+
+Este proyecto se publica en GitHub con fines exclusivamente de exhibición de portafolio. El acceso al código no implica la concesión de licencias de uso, modificación o duplicación de la idea original.
+
+Los modelos 3D expuestos en las capturas de pantalla de este proyecto son propiedad de los creadores.
+
+Para cualquier consulta sobre licencias o colaboraciones comerciales, por favor contactar a: **hola@cuatroydiez.es** o **https://www.linkedin.com/in/juanah-suarez/**
 
 ## Licencia
 
