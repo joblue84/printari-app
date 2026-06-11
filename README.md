@@ -26,6 +26,19 @@ Aplicación de escritorio para organizar tu biblioteca de STL y 3MF. Todo se que
 <img width="700" height="auto" alt="printari interfase" src="https://github.com/joblue84/printari-app/blob/main/assets/Printari-captura04.png" />
 <img width="700" height="auto" alt="printari interfase" src="https://github.com/joblue84/printari-app/blob/main/assets/Printari-captura05.png" />
 
+## Capturas
+
+<table>
+  <tr>
+    <td width="50%"><img src=".github/assets/screenshots/inicio.png" alt="Inicio — dashboard"></td>
+    <td width="50%"><img src=".github/assets/screenshots/modelos.png" alt="Modelos — grid"></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src=".github/assets/screenshots/proyectos.png" alt="Proyectos"></td>
+    <td width="50%"><img src=".github/assets/screenshots/impresoras.png" alt="Impresoras"></td>
+  </tr>
+</table>
+
 ## Descargar
 
 [**Descargar para macOS**](https://github.com/joblue84/printari-app/releases/latest/download/Printari-mac.dmg)
