@@ -73,17 +73,15 @@ Este proyecto ha sido concebido y materializado con un enfoque integral de dise�
 *   **Juanah Suárez**: Diseño de producto, maquetación (UI/UX) y desarrollo principal mediante Vibe Coding
 *   **Isa Aguilar**: Consultoría estratégica para la conceptualización de la idea y responsable del proceso de QA (Testing) y validación de la aplicación.
 
-## ⚖️ Aviso Legal y Propiedad Intelectual
+## ⚖️ Marca y diseño
 
-**Todos los derechos reservados © 2026 cuatroydiez.es (Juanah Suárez)**
+El **código fuente** se publica bajo licencia [MIT](LICENSE): puedes usarlo, modificarlo y redistribuirlo respetando esa licencia.
 
-Queda prohibida la reproducción, copia, distribución, transformación o cualquier forma de explotación de este software, su código fuente, diseño de interfaz y lógica de negocio sin la autorización previa y por escrito del autor.
+La **marca Printari, el logo, el diseño de interfaz y los assets gráficos** son © 2026 cuatroydiez.es (Juanah Suárez) y **no** están cubiertos por la licencia MIT. Su reutilización en otros productos requiere autorización previa y por escrito.
 
-Este proyecto se publica en GitHub con fines exclusivamente de exhibición de portafolio. El acceso al código no implica la concesión de licencias de uso, modificación o duplicación de la idea original.
+Los modelos 3D que aparecen en las capturas son propiedad de sus respectivos creadores.
 
-Los modelos 3D expuestos en las capturas de pantalla de este proyecto son propiedad de los creadores.
-
-Para cualquier consulta sobre licencias o colaboraciones comerciales, por favor contactar a: **hola@cuatroydiez.es** o **https://www.linkedin.com/in/juanah-suarez/**
+Para consultas comerciales o colaboraciones: **hola@cuatroydiez.es** · [LinkedIn](https://www.linkedin.com/in/juanah-suarez/)
 
 ## Licencia
 
